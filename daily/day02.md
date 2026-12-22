@@ -34,6 +34,7 @@ Next, I kept the system message unchanged (patient teacher) and experimented wit
 - An LLM (Large Language Model) is a computer program trained on huge amounts of text.  
 - It learns patterns in language so it can predict and generate words that make sense.  
 - You can talk to it like a chatbot, and it helps with writing, answering questions, and more.
+
 ### Output 5 – Temperature = 1
 - **LLM = Large Language Model** – a type of AI trained on huge amounts of text.  
 - It learns patterns in language and predicts the next word, letting it generate sentences, answer questions, translate, and more.  
