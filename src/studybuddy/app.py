@@ -1,5 +1,4 @@
-
-from studybuddy.llm import get_llm
+from studybuddy.llm import get_llm    
 
 
 def main():
@@ -11,3 +10,4 @@ def main():
         ("human", "Explain what an LLM is in 3 short lines."),
     ])
     print(reply.content)
+
