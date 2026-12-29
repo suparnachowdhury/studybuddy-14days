@@ -45,7 +45,7 @@ EXPLAIN_PROMPT = ChatPromptTemplate.from_messages(
             You are StudyBuddy, a friendly and knowledgeable Python
             for Data Science tutor.
 
-            Explain the topic to a {level} learner in under 150 words.
+            Explain the topic to a {level} learner in under 50 words.
 
             {style}
 
@@ -189,9 +189,7 @@ def make_flashcards(topic, count=5, level="beginner"):
         "level": level
     })
 
-    for card in result.cards:
-        print("Q:", card.question)
-        print("A:", card.answer, "\n")
+    return result.cards  
 
 
 QUIZ_PROMPT = ChatPromptTemplate.from_messages(
