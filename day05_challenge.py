@@ -1,5 +1,3 @@
-import random
-
 from studybuddy.llm import get_llm
 
 from studybuddy.chains import make_flashcards, make_quiz
