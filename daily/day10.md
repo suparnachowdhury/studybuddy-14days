@@ -18,7 +18,7 @@ I tested five questions using similarity search with `k=3`.
 | What is Python used for? | Basic_Python_Introduction.pdf, p.1 | 3 |
 | List Python's built-in data types. | Basic_Python_Introduction.pdf, p.3 | 3 |
 | What do value, type, and identity mean? | Basic_Python_Introduction.pdf, p.5 | 1 |
-| How does Python associate `price` with `19.99`? | Basic_Python_Introduction.pdf, p.5 | 1 |
+| How does Python associate `price` with `24.99`? | Basic_Python_Introduction.pdf, p.5 | 1 |
 | What happens when a function parameter has a default value? | Python_functions.txt | 1 |
 
 All five questions returned a relevant passage within the top three results.
