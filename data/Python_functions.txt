@@ -1,0 +1,42 @@
+PYTHON FUNCTIONS: KEY NOTES
+
+WHY USE FUNCTIONS
+A function is a named block of reusable code. It reduces repetition, makes fixes easier (one place to change), breaks big tasks into small steps and improves readability.
+
+DEFINING AND CALLING
+Define a function with def, a name, parentheses and a colon, followed by an indented body. Defining it does not run it. Call it with parentheses, for example greet(). A function must be defined before the line that calls it runs, or Python raises NameError.
+
+PARAMETERS AND ARGUMENTS
+Parameters are the names in the definition. Arguments are the values passed in a call. Too few or too many arguments raise TypeError.
+Positional arguments are matched by order. Keyword arguments are matched by name, for example introduce(name="Ananya"). Positional arguments must come before keyword arguments.
+
+DEFAULT PARAMETERS
+A default value is used when no argument is given: def calculate(price, tax_rate=0.05). Positional parameters without defaults must come before those with defaults.
+Default values are created once, when the function is defined. Do not use a list or dictionary as a default. Use None and create the object inside the function.
+
+RETURN AND PRINT
+return sends a value back to the caller and ends the function immediately. print() only shows a value on the screen. A function without a return value gives None.
+Early returns can make conditions easier to read. Returning several values separated by commas creates a tuple, which can be unpacked into variables.
+
+DOCSTRINGS, NAMES AND TYPE HINTS
+A docstring is a string on the first line of a function that explains what it does. help() displays it.
+Use snake_case names that describe the action, such as count_vowels. Each function should do one job. Handle expected edge cases, such as an empty list.
+Type hints show expected types: def area(width: float, height: float) -> float. Python does not enforce them when the program runs.
+
+SCOPE
+Variables created inside a function are local and cannot be used outside it. A function can read an outer variable, but assigning to that name creates a local variable. Using x += 1 on an outer variable inside a function raises UnboundLocalError. Prefer passing values in and returning results over using global.
+
+MUTABLE ARGUMENTS
+A function can change a mutable argument, such as a list, in place (nums.append(1)). Reassigning the parameter (nums = [1]) does not change the caller's variable. Integers and other immutable objects cannot be changed in place.
+
+*ARGS AND **KWARGS
+*args collects extra positional arguments into a tuple. **kwargs collects extra keyword arguments into a dictionary.
+
+TESTING
+assert checks that a condition is true and raises AssertionError if it is not, for example assert square(3) == 9. For formal tests, use unittest or pytest.
+
+FUNCTIONS AS OBJECTS
+Functions can be assigned to variables, passed to other functions and returned. square refers to the function; square(5) calls it. A function that takes or returns another function is a higher-order function.
+
+COMMON MISTAKES
+Forgetting parentheses when calling. Forgetting return. Using print() when the value is needed later. Using mutable default values. Expecting an assignment inside a function to change an outer variable. Calling a function before it is defined. Passing arguments in the wrong order.
