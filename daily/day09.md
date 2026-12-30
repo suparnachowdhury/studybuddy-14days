@@ -49,8 +49,8 @@ I generated embeddings for six sentences and calculated the cosine similarity fo
 | Sentence pair | Similarity |
 |---|---:|
 | Python lists are mutable and ordered ↔ Python lists preserve item order and can be modified in place | 0.7918 |
-| Python indentation ↔ Python lists | 0.4602 |
-| Python indentation ↔ Python lists (second description) | 0.3999 |
+| Python uses indentation instead of curly braces.  <-->  Lists in Python are mutable and ordered. | 0.4602 |
+| Python uses indentation instead of curly braces.  <-->  Python lists preserve item order and can be modified in place. | 0.3999 |
 | Python lists (second description) ↔ Python functions | 0.2023 |
 | Python lists ↔ Python functions | 0.1581 |
 | Python indentation ↔ Python functions | 0.1306 |
