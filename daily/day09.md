@@ -72,7 +72,6 @@ However, their similarity score was only **0.1306**.
 
 This was interesting because both sentences belong to the same topic, but they describe different concepts. The embedding model appears to capture more than just the general topic; it also considers semantic meaning.
 
-
 ### Highest Similarity Scores
 
 | Sentence pair | Similarity |
