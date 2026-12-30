@@ -21,7 +21,7 @@ LEVEL = {
     "beginner": (
         "Use simple everyday English. Assume the learner is new to "
         "Python and programming. Explain unfamiliar terms clearly. "
-        "Use a simple Python example where helpful. Avoid unnecessary jargon."
+        "Use a simple Python example where helpful. Avoid unnecessary jargon."        
     ),
     "intermediate": (
         "Assume the learner understands Python fundamentals, including "
@@ -260,3 +260,93 @@ def make_quiz(topic, count=5, level="beginner"):
         check_answer(question)
 
         print("-" * 50)
+
+
+
+
+
+# -----------------------------------
+# Day 8 Challenge: Summarization
+# -----------------------------------
+
+MAX_CHARS = 8000
+
+SUMMARIZE_PROMPT = ChatPromptTemplate.from_template("""\
+You are StudyBuddy, a friendly and knowledgeable Python for Data Science tutor.
+
+Summarise the documents below in 5 bullet points.
+Keep each bullet to one or two sentences.
+
+Learner level instructions:
+{level_style}
+
+Use only the facts in the documents. You may add simple code examples
+to illustrate them.
+
+Documents:
+{context}
+""")
+
+
+def stuff_summarize(documents, level="beginner", max_chars=MAX_CHARS):
+    """Summarise a list of documents for the chosen learner level."""
+
+    context = "\n\n".join(doc.page_content for doc in documents)
+    summarize_chain = SUMMARIZE_PROMPT | get_llm() | StrOutputParser()
+
+    return summarize_chain.invoke({
+        "level_style": get_level_style({"level": level}),
+        "context": context[:max_chars],
+    })
+
+
+
+
+
+# Map prompt: summarize each document
+map_prompt = ChatPromptTemplate.from_template("""
+Summarise the document below in up to 5 bullet points.
+Keep each bullet to one or two sentences.
+Use only information from the document.
+
+Learner level instructions:
+{level_style}
+
+Document:
+{context}
+""")
+
+# Reduce prompt: combine individual summaries
+reduce_prompt = ChatPromptTemplate.from_template("""
+Combine the following summaries into one clear,
+well-organized final summary.
+
+Learner level instructions:
+{level_style}
+
+Summaries:
+{context}
+""")
+
+# Create chains
+map_chain = map_prompt | get_llm() | StrOutputParser()
+reduce_chain = reduce_prompt | get_llm() | StrOutputParser()
+
+
+def map_reduce_summarize(documents, level="beginner"):
+    level_style = get_level_style({"level": level})
+
+    # MAP: summarise each document
+    summaries = map_chain.batch(
+        [{"level_style": level_style, "context": doc.page_content}
+         for doc in documents],
+        config={"max_concurrency": 2},
+    )
+
+    # REDUCE: combine the summaries
+    return reduce_chain.invoke({
+        "level_style": level_style,
+        "context": "\n\n".join(summaries),
+    })
+
+
