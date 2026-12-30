@@ -54,8 +54,8 @@ I generated embeddings for six sentences and calculated the cosine similarity fo
 | Python lists (second description) ↔ Python functions | 0.2023 |
 | Python lists ↔ Python functions | 0.1581 |
 | Python indentation ↔ Python functions | 0.1306 |
-| Dog ↔ Rain | 0.0850 |
-| Python indentation ↔ Rain | 0.0729 |
+| The dog chased its tail.  <-->  Rain tapped against the window. | 0.0850 |
+| Python uses indentation instead of curly braces.  <-->  Rain tapped against the window. | 0.0729 |
 | Python lists ↔ Rain | 0.0100 |
 | Dog ↔ Python indentation | -0.0119 |
 | Rain ↔ Python lists (second description) | -0.0218 |
