@@ -1,0 +1,144 @@
+{
+  "name": "StudyBuddy",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -336,
+        -32
+      ],
+      "id": "e45deaff-c3e1-441d-bd40-d74629468927",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "url": "https://en.wikipedia.org/api/rest_v1/page/summary/Python_(programming_language)",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        -112,
+        -32
+      ],
+      "id": "4ae33005-83d5-44c6-b830-aab8ec1eeb8b",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "5bf3bbe3-eb00-497e-9cac-5b4b0ce0a486",
+              "name": "title",
+              "value": "={{ $json.title }}",
+              "type": "string"
+            },
+            {
+              "id": "7244e641-5185-4af8-a987-e04b24c4e7c4",
+              "name": "extract",
+              "value": "={{ $json.extract }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        112,
+        -32
+      ],
+      "id": "a05053e5-2bac-463d-bdb1-6d03e67a8f17",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=You are StudyBuddy, a friendly Python learning assistant.\n\nYour task is to summarize the following Wikipedia article\ninto exactly 3 short bullet points.\n\nArticle title:\n{{ $json.title }}\n\nArticle text:\n{{ $json.extract }}\n\nInstructions:\n- Write exactly 3 bullet points.\n- Use simple, beginner-friendly English.\n- Focus on the most important information.\n- Keep each bullet point concise.\n- Do not add information that is not present in the article.\n- Do not include an introduction or conclusion.",
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        336,
+        -32
+      ],
+      "id": "5377a02a-ef7e-443c-b4bf-67380b8393ce",
+      "name": "Basic LLM Chain"
+    },
+    {
+  "parameters": {
+    "model": "openai/gpt-oss-120b",
+    "options": {}
+  },
+  "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+  "typeVersion": 1,
+  "position": [272, 176],
+  "id": "",
+  "name": "Groq Chat Model"
+}
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "2403e91d-ad03-4bb1-a4ef-70e7b54514bd",
+  "meta": {
+  "templateCredsSetupCompleted": true
+},
+  "nodeGroups": [],
+  "id": "4lYz8iJG3Qrmm6Ml",
+  "tags": []
+}
