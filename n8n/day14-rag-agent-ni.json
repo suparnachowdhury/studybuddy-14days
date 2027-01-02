@@ -1,0 +1,98 @@
+{
+  "name": "StudyBuddy Agent",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.5,
+      "position": [-480, -64],
+      "id": "0bb1817e-afec-4562-a47c-a2f37c047b1b",
+      "name": "When chat message received"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "You are StudyBuddy, a study assistant.\nFor EVERY question, without exception, search the studybuddy_notes tool before replying.\nAnswer ONLY from the text the tool returns. Never use your own knowledge.\nEnd every answer with: Source: <metadata.file_name>. Copy it exactly, including .pdf. Never use a heading or title from the text as the source.\nIf the results do not contain the answer, reply exactly: \"I don't know. This is not in your notes.\" and cite no source."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [-256, -64],
+      "id": "fffa09ec-79e0-4226-a42f-7346fa9f8fae",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+        "options": {
+          "temperature": 0.4
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatNvidia",
+      "typeVersion": 1,
+      "position": [-384, 144],
+      "id": "b6693ad5-f65c-4e1b-9f6b-b4a667dac8e3",
+      "name": "NVIDIA Nemotron Chat Model"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [-240, 144],
+      "id": "51f74742-6bc4-483b-92ae-66fbc7a9404c",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "mode": "retrieve-as-tool",
+        "toolDescription": "Search the student's uploaded study notes. Use for any study question",
+        "qdrantCollection": {
+          "__rl": true,
+          "value": "studybuddy_python_docs",
+          "mode": "list",
+          "cachedResultName": "studybuddy_python_docs"
+        },
+        "topK": 5,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreQdrant",
+      "typeVersion": 1.4,
+      "position": [-80, 112],
+      "id": "5c7c0c2c-91b8-4a74-875b-4f27e11a42ee",
+      "name": "Qdrant Vector Store"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.embeddingsGoogleGemini",
+      "typeVersion": 1,
+      "position": [64, 256],
+      "id": "e4114423-1208-4e51-baa2-ed5ae8e15088",
+      "name": "Embeddings Google Gemini"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [[{ "node": "AI Agent", "type": "main", "index": 0 }]]
+    },
+    "NVIDIA Nemotron Chat Model": {
+      "ai_languageModel": [[{ "node": "AI Agent", "type": "ai_languageModel", "index": 0 }]]
+    },
+    "Simple Memory": {
+      "ai_memory": [[{ "node": "AI Agent", "type": "ai_memory", "index": 0 }]]
+    },
+    "Qdrant Vector Store": {
+      "ai_tool": [[{ "node": "AI Agent", "type": "ai_tool", "index": 0 }]]
+    },
+    "Embeddings Google Gemini": {
+      "ai_embedding": [[{ "node": "Qdrant Vector Store", "type": "ai_embedding", "index": 0 }]]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  }
+}
