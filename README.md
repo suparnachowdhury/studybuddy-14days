@@ -89,7 +89,7 @@ Key concepts and implementations:
 - Conversational memory and chat history.
 - Streamlit interface with explanation and flashcard features.
 
-![Day 7 StudyBuddy App](images/day07_Studybuddy_app.png)
+![Day 7 StudyBuddy App](daily/images/day07_Studybuddy_app.png)
 
 ### Phase 3 — Document Processing and RAG
 
@@ -125,7 +125,7 @@ Tested seven questions:
 
 All seven tests passed, including the expected fallback for questions not covered by the notes.
 
-![Day 11 StudyBuddy v2.0](images/day11_studybuddyv2_0.png)
+![Day 11 StudyBuddy v2.0](daily/images/day11_studybuddyv2_0.png)
 
 ### Phase 4 — AI Agents and Production-Oriented RAG
 
